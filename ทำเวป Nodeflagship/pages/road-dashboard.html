@@ -183,6 +183,14 @@
       alert('บันทึก URL แล้ว: ' + url);
     }
   }
+
+  // Restore previously saved GAS URL on page load
+  document.addEventListener('DOMContentLoaded', function () {
+    const savedUrl = localStorage.getItem('gasUrl_road');
+    if (savedUrl) {
+      document.getElementById('gasUrl').value = savedUrl;
+    }
+  });
 </script>
 </body>
 </html>
